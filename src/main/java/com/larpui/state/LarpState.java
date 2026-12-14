@@ -7,6 +7,7 @@ public final class LarpState {
     private static final Deque<Long> LEFT_CLICKS = new ArrayDeque<>();
     private static boolean rightShiftDown;
     private static boolean rDown;
+    private static boolean attackDown;
 
     private LarpState() {}
 
@@ -38,5 +39,11 @@ public final class LarpState {
         boolean consumed = down && !rDown;
         rDown = down;
         return consumed;
+    }
+
+    public static boolean consumeAttackPress(boolean down) {
+        boolean pressed = down && !attackDown;
+        attackDown = down;
+        return pressed;
     }
 }

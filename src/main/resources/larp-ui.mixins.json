@@ -5,8 +5,7 @@
   "client": [
     "TitleScreenMixin",
     "GuiMixin",
-    "MinecraftMixin",
-    "MouseHandlerMixin"
+    "MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -15,7 +15,11 @@ public abstract class MinecraftMixin {
     @Inject(method = "tick", at = @At("TAIL"))
     private void larp$tick(CallbackInfo ci) {
         Minecraft minecraft = (Minecraft) (Object) this;
-        long window = minecraft.getWindow().getWindow();
+        long window = minecraft.getWindow().handle();
+
+        if (LarpState.consumeAttackPress(minecraft.options.keyAttack.isDown())) {
+            LarpState.registerLeftClick();
+        }
 
         boolean rightShift = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
         if (LarpState.consumeRightShift(rightShift)) {

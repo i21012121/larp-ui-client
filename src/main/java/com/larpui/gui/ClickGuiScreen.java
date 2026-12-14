@@ -3,6 +3,7 @@ package com.larpui.gui;
 import com.larpui.config.LarpConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -65,8 +66,10 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x();
+        double mouseY = event.y();
+        if (event.button() != 0) return super.mouseClicked(event, doubleClick);
         int w = 390;
         int h = 270;
         int x = (width - w) / 2;
@@ -97,7 +100,7 @@ public final class ClickGuiScreen extends Screen {
                 LarpConfig.save();
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     private boolean moduleEnabled(String name) {
