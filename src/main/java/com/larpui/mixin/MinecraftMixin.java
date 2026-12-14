@@ -15,7 +15,7 @@ public abstract class MinecraftMixin {
     @Inject(method = "tick", at = @At("TAIL"))
     private void larp$tick(CallbackInfo ci) {
         Minecraft minecraft = (Minecraft) (Object) this;
-        long window = minecraft.getWindow().handle();
+        long window = minecraft.getWindow().getHandle();
 
         if (LarpState.consumeAttackPress(minecraft.options.keyAttack.isDown())) {
             LarpState.registerLeftClick();
