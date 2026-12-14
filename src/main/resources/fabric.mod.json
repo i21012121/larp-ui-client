@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "larp-ui",
+  "version": "${version}",
+  "name": "LARP UI",
+  "description": "A dark, clean Russian-style PvP visual client with a custom HUD, ClickGUI and configurable themes.",
+  "authors": ["LARP UI"],
+  "license": "MIT",
+  "icon": "assets/larp-ui/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.larpui.LarpUiClient"]
+  },
+  "mixins": ["larp-ui.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}

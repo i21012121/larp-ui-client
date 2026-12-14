@@ -1,0 +1,8 @@
+{
+  "larp.main.singleplayer": "Singleplayer",
+  "larp.main.multiplayer": "Multiplayer",
+  "larp.main.settings": "Minecraft Options",
+  "larp.main.options": "Larp UI Settings",
+  "larp.main.quit": "Quit Game",
+  "larp.main.menu": "Main Menu"
+}
